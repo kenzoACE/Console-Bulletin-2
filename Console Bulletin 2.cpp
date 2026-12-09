@@ -3012,8 +3012,14 @@ int main()
 						strftime(buf, sizeof(buf), "%Y/%m/%d.%X", &tstruct); // Format the time
 						time_str24 = (buf);								 // Append the formatted time to the string
 
-						int temp_index2 = globalcounter + 1;
-						std::string s10 = std::to_string(temp_index2);
+						int globalcounter = 0;
+						for (int x = 0; commentArray[x].length() != 0; x++)
+						{
+							//std::cout << "length = " << commentArray[0].length() << '\n';
+							//std::cout << "[" << commentArray[0] << "]\n";
+
+							globalcounter++;
+						}
 
 						// skip dlilimiter
 						index_2 += 2;
