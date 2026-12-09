@@ -1531,11 +1531,11 @@ string _GetComments(int headingNumber2)
 			//findPost = fileComment2.size();
 			try
 			{
-				fileComment2 = fileComment2.substr(0, fileComment2.find(":@;@") + 4);  //skip the post -- currently does not skip post
+				fileComment2 = fileComment2.substr(findPost + 4, fileComment.capacity() - fileComment2.find(":@;@") + 4 );  //skip the post -- currently does not skip post
 			}
 			catch (exception e)
 			{
-				cout << "error in variable fileComment2";
+				//cout << "error in variable fileComment2";
 			}
 
 			break;
@@ -1548,8 +1548,7 @@ string _GetComments(int headingNumber2)
 	myReplace(fileComment2, ";@", ":@;@");
 	//get rid of trailing posts
 	findPost = fileComment2.find(":@;@");
-	fileComment2 = fileComment2.substr(0, findPost + 4);
-
+	fileComment2 = fileComment2.substr(0, fileComment2.find(":@;@") + 4);
 	counter = 0;
 
 	// see if there are any comments
@@ -1571,10 +1570,10 @@ string _GetComments(int headingNumber2)
 		{
 			fileComment2 = fileComment2.substr(2, fileComment.length() - 2);
 		}
-		
+
 		try
 		{
-			indexstring.append(fileComment2.substr(index_global, 3).c_str());
+			indexstring.append(fileComment2.substr(0, 3).c_str());
 			globalcounter = stoi(indexstring.c_str());
 			indexstring.assign(7, 'a');
 			indexstring.clear();
@@ -1596,7 +1595,7 @@ string _GetComments(int headingNumber2)
 		counter++;
 
 		tempindex_found = fileComment2.find(";@", tempindex_found2);
-	} while (/*tempindex_found - lastIndex_global > 22 && */counter < 6 /*&& strcmp(_comment.c_str(), "COMMENT_NOT_FOUND") != 0*/);
+	} while (/*tempindex_found - lastIndex_global > 22 && */counter < 6 /* && strcmp(_comment.c_str(), "COMMENT_NOT_FOUND") != 0 */ );
 
 	if (_comment == "COMMENT_NOT_FOUND" || counter == 5)
 	{
@@ -1613,6 +1612,8 @@ string _GetComments(int headingNumber2)
 	index_global = length21;
 	std::size_t length22 = fileComment2.find(":@", index_global + 2);
 	index_global = length22;
+	std::size_t length223 = fileComment2.find(":@", index_global + 2);
+	index_global = length223;
 
 	comments3.append(fileComment2);
 
@@ -1630,7 +1631,7 @@ string _GetComments(int headingNumber2)
 	std::size_t last = comments3.find(":@;@", index3);
 
 	//_comment.clear();
-	_comment = comments3.substr(2, comments3.size() - 6);
+	_comment = comments3.substr(index_global + 2, comments3.size() - index_global - 2);
 
 	//this is important, check if there are no comments when calling this function. There is a number put in a comment at the very end it will return COMMENT_NOT_FOUND
 	int number = comments3.length();
@@ -1657,7 +1658,7 @@ string _GetComments(int headingNumber2)
 		return _comment;
 	}
 
-	post0.append(comments3.substr(0, comments3.length()));
+	post0 = _comment;
 
 	int index5 = 0;
 	int index9 = 0;
@@ -1775,6 +1776,7 @@ string _GetComments(int headingNumber2)
 
 	return post0;
 }
+
 int main()
 {
 	std::locale::global(std::locale("en_US.UTF-8")); // Set global locale to UTF-8
