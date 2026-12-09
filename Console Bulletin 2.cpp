@@ -1523,7 +1523,7 @@ string _GetComments(int headingNumber2)
 		}
 		catch (exception e)
 		{
-			fileComment2 = fileComment2.substr(2, fileComment.length());
+			fileComment2 = fileComment2.substr(2, fileComment.length() - 2);
 		}
 
 		if (stoi(fileComment2.substr(0, 3)) == headingNumber2)
@@ -1542,7 +1542,7 @@ string _GetComments(int headingNumber2)
 		}
 
 		findPost = fileComment2.length();
-		//fileComment2 = fileComment2.substr(fileComment2.find(":@;@") + 3, findPost - fileComment2.find(":@;@") + 3);  //skip the post
+		fileComment2 = fileComment2.substr(fileComment2.find(":@;@") + 4, fileComment2.capacity());  //skip the post
 	}
 	//fix the delimiter for safety reasons
 	myReplace(fileComment2, ";@", ":@;@");
@@ -1565,6 +1565,15 @@ string _GetComments(int headingNumber2)
 
 		try
 		{
+			stoi(fileComment2.substr(0, 3));
+		}
+		catch (exception e)
+		{
+			fileComment2 = fileComment2.substr(2, fileComment.length() - 2);
+		}
+		
+		try
+		{
 			indexstring.append(fileComment2.substr(index_global, 3).c_str());
 			globalcounter = stoi(indexstring.c_str());
 			indexstring.assign(7, 'a');
@@ -1572,7 +1581,7 @@ string _GetComments(int headingNumber2)
 		}
 		catch (exception e)
 		{
-			break;
+			//break;
 		}
 
 		if (counter <= 5)
@@ -1587,7 +1596,7 @@ string _GetComments(int headingNumber2)
 		counter++;
 
 		tempindex_found = fileComment2.find(";@", tempindex_found2);
-	} while (1/*tempindex_found - lastIndex_global > 22 && counter < 7 && strcmp(_comment.c_str(), "COMMENT_NOT_FOUND") != 0*/);
+	} while (/*tempindex_found - lastIndex_global > 22 && */counter < 6 /*&& strcmp(_comment.c_str(), "COMMENT_NOT_FOUND") != 0*/);
 
 	if (_comment == "COMMENT_NOT_FOUND" || counter == 5)
 	{
