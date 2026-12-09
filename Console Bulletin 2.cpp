@@ -2964,25 +2964,12 @@ int main()
 						}
 						catch (const std::exception& e)
 						{
+							failed = true;
+						}
+				
+						if (failed)
+						{
 							try
-							{
-								string indexSubstr;
-								indexSubstr.assign(3, 'a');
-								indexSubstr.clear();
-								//indexSubstr.resize(3);
-								int currentNumber = std::stoi(indexSubstr);
-								if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
-								{
-									array_index = x;
-									break;
-								}
-								else if (std::stoi(postNum2) == 0)
-								{
-									array_index = -1;
-									break;
-								}
-							}
-							catch (const std::exception&)
 							{
 								string indexSubstr;
 								indexSubstr.assign(3, 'a');
@@ -3001,6 +2988,10 @@ int main()
 									array_index = -1;
 									break;
 								}
+							}
+							catch (const std::exception&)
+							{
+								cout << "failed to read array" << "\r\n";
 							}
 						}
 					}
