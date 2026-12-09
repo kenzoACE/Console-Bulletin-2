@@ -3021,8 +3021,8 @@ int main()
 						index_2 = temp64;
 						std::size_t temp65 = tempFileLines3[array_index].find(":@", index_2 + 2);
 						index_2 = temp65;
-						std::size_t temp66 = tempFileLines3[array_index].find(":@", index_2 + 2);
-						index_2 = temp66;
+						//std::size_t temp66 = tempFileLines3[array_index].find(":@", index_2 + 2);
+						//index_2 = temp66;
 
 						std::string time_str24;
 						time_str24.assign(30, 'a'); // Assign 30 'a' characters to the string
