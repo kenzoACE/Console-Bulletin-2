@@ -1684,15 +1684,52 @@ string _GetComments(int headingNumber2)
 		{
 			std::size_t commentIndex = post0.find(":@", index9);
 			index_global2 = commentIndex;
+			if (commentIndex == std::string::npos || commentIndex == 0)
+			{
+    				std::cerr << "Error: First delimiter not found.\n";
+    				NumberOfComments = -1;
+    				_comments = "COMMENT_NOT_FOUND";
+    				break;
+			}
 			std::size_t commentIndex22 = post0.find(":@", index_global2 + 2);
 			index_global2 = commentIndex22;
+			if (commentIndex22 == std::string::npos || commentIndex == 0)
+			{
+    				std::cerr << "Error: First delimiter not found.\n";
+    				NumberOfComments = -1;
+    				_comments = "COMMENT_NOT_FOUND";
+    				break;
+			}
+			std::size_t commentIndex62 = post0.find(":@", index_global2 + 2);
+			if (commentIndex62 == std::string::npos || commentIndex == 0)
+			{
+    				std::cerr << "Error: First delimiter not found.\n";
+    				NumberOfComments = -1;
+    				_comments = "COMMENT_NOT_FOUND";
+    				break;
+			}
+			index_global2 = commentIndex62;
 			std::size_t commentIndex32 = post0.find(":@", index_global2 + 2);
+			if (commentIndex32 == std::string::npos || commentIndex == 0)
+			{
+    				std::cerr << "Error: First delimiter not found.\n";
+    				NumberOfComments = -1;
+    				_comments = "COMMENT_NOT_FOUND";
+    				break;
+			}
 			index_global2 = commentIndex32;
 			std::size_t commentIndex42 = post0.find(":@", index_global2 + 2);
+			if (commentIndex42 == std::string::npos || commentIndex == 0)
+			{
+    				std::cerr << "Error: First delimiter not found.\n";
+    				NumberOfComments = -1;
+    				_comments = "COMMENT_NOT_FOUND";
+    				break;
+			}
 			index_global2 = commentIndex42;
-			std::size_t commentIndex43 = post0.find(":@", index_global2 + 2);
-			index_global2 = commentIndex43;
 
+			//The number of delimiters should be 5 per comment, just in case here is 6
+			/*std::size_t commentIndex43 = post0.find(":@", index_global2 + 2);
 			if (commentIndex43 == std::string::npos) {
 				std::cerr << "Error: Delimiter not found in the string. Exiting program." << std::endl;
 				// Perform any necessary cleanup here
@@ -1701,7 +1738,8 @@ string _GetComments(int headingNumber2)
 				_comments = "COMMENT_NOT_FOUND";
 				break;
 			}
-
+			*/
+	
 			string commentNumTest;
 
 			//redundant code
@@ -1717,13 +1755,17 @@ string _GetComments(int headingNumber2)
 				break;
 			}
 
-			tempComment = post0.substr(commentIndex - 1, index_global2 - index9 - 1);
+			std::size_t start = commentIndex - 1;
+			std::size_t length = index_global2 - start;
 
-			if (x != 0)
-			{
+			tempComment = post0.substr(start, length);
+			//tempComment = post0.substr(commentIndex - 1, index_global2 - index9 - 1);
+
+			//if (x != 0)
+			//{
 				commentArray[x] = tempComment;
 				numberOfComments++;
-			}
+			//}
 			
 			index9 = index_global2;
 			index9++;
