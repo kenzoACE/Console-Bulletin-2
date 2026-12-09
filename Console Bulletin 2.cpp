@@ -2961,6 +2961,17 @@ int main()
 							//indexSubstr.resize(3);
 							indexSubstr += (tempFileLines3[x].substr(0, 2));
 							int currentNumber = std::stoi(indexSubstr);
+
+							if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
+							{
+								array_index = x;
+								break;
+							}
+							else if (std::stoi(postNum2) == 0)
+							{
+								array_index = -1;
+								break;
+							}
 						}
 						catch (const std::exception& e)
 						{
