@@ -2950,7 +2950,7 @@ int main()
 					indexstring.clear();
 					indexstring.resize(3);
 
-					// find the array position by looking at each array's post number
+										// find the array position by looking at each array's post number
 					for (int x = 0; x < 257; x++)
 					{
 						try
@@ -2962,36 +2962,43 @@ int main()
 							indexSubstr += (tempFileLines3[x].substr(0, 2));
 							int currentNumber = std::stoi(indexSubstr);
 
-							if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
+							
+							try
 							{
-								array_index = x;
-								break;
+								if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
+								{
+									array_index = x;
+									break;
+								}
+								else if (std::stoi(postNum2) == 0)
+								{
+									array_index = -1;
+									break;
+								}
 							}
-							else if (std::stoi(postNum2) == 0)
+							catch (const std::exception&)
 							{
-								array_index = -1;
-								break;
+								indexSubstr.assign(3, 'a');
+								indexSubstr.clear();
+								//indexSubstr.resize(3);
+								indexSubstr += (tempFileLines3[x].substr(2, 5));
+								int currentNumber = std::stoi(indexSubstr);
+
+								if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
+								{
+									array_index = x;
+									break;
+								}
+								else if (std::stoi(postNum2) == 0)
+								{
+									array_index = -1;
+									break;
+								}
 							}
 						}
 						catch (const std::exception& e)
 						{
-							string indexSubstr;
-							indexSubstr.assign(3, 'a');
-							indexSubstr.clear();
-							//indexSubstr.resize(3);
-							indexSubstr += (tempFileLines3[x].substr(2, 5));
-							int currentNumber = std::stoi(indexSubstr);
-
-							if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
-							{
-								array_index = x;
-								break;
-							}
-							else if (std::stoi(postNum2) == 0)
-							{
-								array_index = -1;
-								break;
-							}
+							cout << "Error counting array: " << e.what() << std::endl;
 						}
 					}
 
