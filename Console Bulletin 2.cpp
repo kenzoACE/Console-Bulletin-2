@@ -2950,7 +2950,7 @@ int main()
 					indexstring.clear();
 					indexstring.resize(3);
 
-										// find the array position by looking at each array's post number
+					// find the array position by looking at each array's post number
 					for (int x = 0; x < 257; x++)
 					{
 						try
@@ -2961,10 +2961,16 @@ int main()
 							//indexSubstr.resize(3);
 							indexSubstr += (tempFileLines3[x].substr(0, 2));
 							int currentNumber = std::stoi(indexSubstr);
-
-							
+						}
+						catch (const std::exception& e)
+						{
 							try
 							{
+								string indexSubstr;
+								indexSubstr.assign(3, 'a');
+								indexSubstr.clear();
+								//indexSubstr.resize(3);
+								int currentNumber = std::stoi(indexSubstr);
 								if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
 								{
 									array_index = x;
@@ -2978,6 +2984,7 @@ int main()
 							}
 							catch (const std::exception&)
 							{
+								string indexSubstr;
 								indexSubstr.assign(3, 'a');
 								indexSubstr.clear();
 								//indexSubstr.resize(3);
@@ -2995,10 +3002,6 @@ int main()
 									break;
 								}
 							}
-						}
-						catch (const std::exception& e)
-						{
-							cout << "Error counting array: " << e.what() << std::endl;
 						}
 					}
 
