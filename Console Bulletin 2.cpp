@@ -2964,35 +2964,32 @@ int main()
 						}
 						catch (const std::exception& e)
 						{
-							failed = true;
+							//failed = true;
 						}
 				
-						if (failed)
+						try
 						{
-							try
-							{
-								string indexSubstr;
-								indexSubstr.assign(3, 'a');
-								indexSubstr.clear();
-								//indexSubstr.resize(3);
-								indexSubstr += (tempFileLines3[x].substr(2, 5));
-								int currentNumber = std::stoi(indexSubstr);
+							string indexSubstr;
+							indexSubstr.assign(3, 'a');
+							indexSubstr.clear();
+							//indexSubstr.resize(3);
+							indexSubstr += (tempFileLines3[x].substr(2, 5));
+							int currentNumber = std::stoi(indexSubstr);
 
-								if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
-								{
-									array_index = x;
-									break;
-								}
-								else if (std::stoi(postNum2) == 0)
-								{
-									array_index = -1;
-									break;
-								}
-							}
-							catch (const std::exception&)
+							if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
 							{
-								cout << "failed to read array" << "\r\n";
+								array_index = x;
+								break;
 							}
+							else if (std::stoi(postNum2) == 0)
+							{
+								array_index = -1;
+								break;
+							}
+						}
+						catch (const std::exception&)
+						{
+							cout << "failed to read array" << "\r\n";
 						}
 					}
 
