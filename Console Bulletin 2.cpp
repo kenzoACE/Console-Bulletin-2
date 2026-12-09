@@ -3029,7 +3029,8 @@ int main()
 						time_str24 = (buf);								 // Append the formatted time to the string
 
 						int globalcounter = 0;
-						for (int x = 0; commentArray[x].length() != 0; x++)
+						int globalcounter = 0;
+						for (int x = 0; x < 64 && commentArray[x].length() != 0 && commentArray[x].length() != 2000; x++)
 						{
 							//std::cout << "length = " << commentArray[0].length() << '\n';
 							//std::cout << "[" << commentArray[0] << "]\n";
