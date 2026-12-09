@@ -2958,7 +2958,7 @@ int main()
 							string indexSubstr;
 							indexSubstr.assign(3, 'a');
 							indexSubstr.clear();
-							indexSubstr.resize(3);
+							//indexSubstr.resize(3);
 							indexSubstr += (tempFileLines3[x].substr(0, 2));
 							int currentNumber = std::stoi(indexSubstr);
 
@@ -2975,7 +2975,23 @@ int main()
 						}
 						catch (const std::exception& e)
 						{
-							//std::cout << "Error counting array: " << e.what() << std::endl;
+							string indexSubstr;
+							indexSubstr.assign(3, 'a');
+							indexSubstr.clear();
+							//indexSubstr.resize(3);
+							indexSubstr += (tempFileLines3[x].substr(2, 5));
+							int currentNumber = std::stoi(indexSubstr);
+
+							if (std::stoi(postNum2) == currentNumber && std::stoi(postNum2) != 0)
+							{
+								array_index = x;
+								break;
+							}
+							else if (std::stoi(postNum2) == 0)
+							{
+								array_index = -1;
+								break;
+							}
 						}
 					}
 
