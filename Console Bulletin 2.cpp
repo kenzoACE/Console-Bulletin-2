@@ -3028,8 +3028,7 @@ int main()
 						strftime(buf, sizeof(buf), "%Y/%m/%d.%X", &tstruct); // Format the time
 						time_str24 = (buf);								 // Append the formatted time to the string
 
-						int globalcounter = 0;
-						int globalcounter = 0;
+						int finalCommentNumber = 0;
 						for (int x = 0; x < 64 && commentArray[x].length() != 0 && commentArray[x].length() != 2000; x++)
 						{
 							//std::cout << "length = " << commentArray[0].length() << '\n';
@@ -3038,6 +3037,9 @@ int main()
 							globalcounter++;
 						}
 
+						finalCommentNumber = globalCounter;
+						int temp_index2 = finalCommentNumber + 1;
+						std::string s10 = std::to_string(temp_index2);	
 						// skip dlilimiter
 						index_2 += 2;
 						tempFileLines3[array_index].insert(index_2, s10);
@@ -3083,9 +3085,13 @@ int main()
 						}
 
 						int finalCommentNum = 0;
-						for (int x = 0; commentArray[x].length() != 0; x++)
+						int globalcounter = 0;
+						for (int x = 0; x < 64 && commentArray[x].length() != 0 && commentArray[x].length() != 2000; x++)
 						{
-							finalCommentNum++;
+							//std::cout << "length = " << commentArray[0].length() << '\n';
+							//std::cout << "[" << commentArray[0] << "]\n";
+
+							globalcounter++;
 						}
 
 						std::string time_str23;
